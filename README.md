@@ -230,15 +230,6 @@ python -m pytest -v
 | App Flutter, módulo Java + Redis | Planejado para depois da entrega web |
 
 
-## Publicar no Render (passo a passo)
-
-1. Suba esta pasta para um repositório no GitHub (a raiz deve ter `render.yaml`, `backend/`, `index.html`…).
-2. No Render: **New → Blueprint** → escolha o repositório → **Apply**. Ele cria o banco `urbani-db` (PostgreSQL 16) e o serviço web `urbani`.
-3. A cada deploy o serviço roda `python -m app.migrar` (aplica só as migrações novas, sem apagar dados) e depois sobe a API, que também serve o site.
-4. Quando o deploy ficar **Live**, abra a URL `https://urbani-XXXX.onrender.com/`. Teste: `/api/saude` deve responder `{"status":"ok"}`.
-
-**Contas de teste** (senha `urbani123`): cidadã `mariana.souza@exemplo.com` · gestora `fernanda.alves@prefeitura.exemplo.gov.br` · admin `admin@urbani.exemplo.com` · campo `joao.pereira@urbani.exemplo.com`.
-
 **Para produção real:** remova a migração `004_dados_demo_gestao.sql` (e `002`) antes do primeiro deploy e troque as senhas das contas administrativas.
 
 **Observações do plano gratuito:** o serviço dorme após ~15 min sem acesso (o primeiro acesso leva ~50 s) e o banco gratuito expira após 30 dias. O mapa usa os tiles públicos do OpenStreetMap, adequados para testes; em produção com muito tráfego, use um provedor de tiles próprio. Os anúncios são fictícios (`ANUNCIOS` em `js/app.js`).
